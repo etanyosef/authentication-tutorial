@@ -6,7 +6,11 @@ const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
 
 const pool = new Pool({
-
+    host: 'localhost',
+    port: 5432,
+    database: 'authentication',
+    user: 'ethan',
+    password: 'asdasd123'
 });
 
 const app = express();
