@@ -7,5 +7,27 @@
 </head>
 <body>
     <h1>Hello World!</h1>
+
+    <% if (locals.user) { %>
+        <h2>Welcome back <%= user.username %></h2>
+        <a href="/log-out">Log out</a>
+    <% } else { %>
+        <h2>Please login</h2>
+        <form action="/log-in" method="POST">
+            <label>
+                <span>Username</span>
+                <input type="text" id="username" name="username" placeholder="Username">
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" id="password">
+            </label>
+            <button type="submit">Log in</button>
+        </form>
+
+        <p>
+            or <a href="/sign-up">Register</a>
+        </p>
+    <% } %>
 </body>
 </html>
